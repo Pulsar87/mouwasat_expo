@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
 import { ThemedText } from '@/components/themed-text';
@@ -49,25 +50,27 @@ export function Drawer({ isOpen, onClose }: DrawerProps) {
         
         <ThemedView style={styles.appsList}>
           {miniApps.map((app) => (
-            <Pressable 
+            <Link 
               key={app.name} 
-              onPress={() => {
-                // Navigation will be handled by expo-router Link
-                onClose();
-              }}
-              style={({ pressed }) => [
-                styles.appItem,
-                pressed && styles.appItemPressed
-              ]}
-              testID={`drawer-app-${app.name.toLowerCase()}`}
+              href={app.href}
+              asChild
             >
-              <SymbolView 
-                name={{ ios: app.icon, android: 'star', web: 'star' }}
-                tintColor={theme.text}
-                size={24}
-              />
-              <ThemedText type="default" style={styles.appName}>{app.name}</ThemedText>
-            </Pressable>
+              <Pressable 
+                onPress={onClose}
+                style={({ pressed }) => [
+                  styles.appItem,
+                  pressed && styles.appItemPressed
+                ]}
+                testID={`drawer-app-${app.name.toLowerCase()}`}
+              >
+                <SymbolView 
+                  name={{ ios: app.icon, android: 'star', web: 'star' }}
+                  tintColor={theme.text}
+                  size={24}
+                />
+                <ThemedText type="default" style={styles.appName}>{app.name}</ThemedText>
+              </Pressable>
+            </Link>
           ))}
         </ThemedView>
       </ThemedView>
